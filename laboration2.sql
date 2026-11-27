@@ -47,7 +47,7 @@ select * from pet;
 
 insert into visit(pet_id, visit_date, diagnosis, fee)
         values (1,'2026-01-10','Vaccination',450),
-               (1, '2026-03-02', 'Klokklippning', 150),
+               (1, '2026-03-02', 'Kloklippning', 150),
                (2, '2026-02-14', 'Öroninflammation', 600),
                (3, '2026-01-20', 'Hälta', 800),
                (3, '2026-04-05', 'Kontroll', 300),
@@ -62,5 +62,38 @@ insert into pet(name, species, owner_id)
 insert into visit(pet_id, visit_date, diagnosis, fee)
         values(5,'2026-10-09','Hypertyreos', 500);
 
+select count(*) from owner;
+select count(*) from pet;
+select count(*) from visit;
 
+-- Del B: Skydda data
+-- Uppgift 4: Constraints
+-- NOT NULL, UNIQUE och CHECK implementerades
+-- redan vid skapandet av tabellerna i uppgift 2.
 
+-- Uppgift 5: Testa databasens constraints
+
+-- Test 1: Försöker ta bort en ägare som har registrerade djur
+delete from owner
+where owner_id = 1;
+
+-- Test 2: Försöker registrera ett besök med negativ avgift
+insert into visit(pet_id, visit_date, diagnosis, fee)
+values (2, '2026-04-10', 'Tandkontroll', -350);
+
+-- Uppgift 6: Transaktion
+-- Registrerar en ny ägare och överför Misse till denne
+
+start transaction;
+
+insert into owner(name, phone)
+values ('Emma Berglund', '070-4444444');
+
+update pet
+set owner_id = last_insert_id()
+where pet_id = 2;
+
+commit;
+
+select * from owner;
+select * from pet;
