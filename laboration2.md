@@ -41,4 +41,4 @@ Jag använde PreparedStatement och setString() för att binda parametern till SQ
 string concatenation vilket hade öppnat upp för en säkerhetsrisk (en s.k SQL-injection).
 Min metod skyddar alltså mot SQL-injektion eftersom parametern behandlas som data och inte som SQL-kod.
 
-Metoden testades genom anropet findPetsByName("Rex") och ("Bella"), vilket returnerade rätt sökresultat.
+Metoden testades genom anropet findPetsByName("Rex") och ("Bella"), vilket returnerade rätt          sökresultat.

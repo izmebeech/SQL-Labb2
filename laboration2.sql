@@ -97,3 +97,28 @@ commit;
 
 select * from owner;
 select * from pet;
+
+-- Del D:
+-- Uppgift 9: Normalisering av species
+
+create table species(
+    species_id int primary key auto_increment,
+    name varchar(50) not null unique
+
+);
+
+insert into species (name)
+select distinct species from pet;
+
+select * from species
+order by species_id;
+
+alter table pet
+add column species_id int;
+
+select * from pet;
+
+update pet
+join species on pet.species = species.name
+set pet.species_id = species.species_id
+where pet.species_id is null;
