@@ -29,3 +29,16 @@ Felmeddelande:
 
 Databasen nekar registreringen eftersom avgiften måste vara större än eller lika med 0.
 Detta förhindrar att ogiltiga avgifter registreras.
+
+
+### Uppgift 8 – Säker JDBC-metod
+
+Metoden findPetsByName(String name) söker efter djur med ett angivet namn.
+
+SQL: select * from pet where name = ?;
+
+Jag använde PreparedStatement och setString() för att binda parametern till SQL-frågan istället för att använda 
+string concatenation vilket hade öppnat upp för en säkerhetsrisk (en s.k SQL-injection).
+Min metod skyddar alltså mot SQL-injektion eftersom parametern behandlas som data och inte som SQL-kod.
+
+Metoden testades genom anropet findPetsByName("Rex") och ("Bella"), vilket returnerade rätt sökresultat.
