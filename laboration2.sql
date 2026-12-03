@@ -122,3 +122,21 @@ update pet
 join species on pet.species = species.name
 set pet.species_id = species.species_id
 where pet.species_id is null;
+
+alter table pet
+add foreign key (species_id)
+references species (species_id);
+
+-- making sure no data has been lost
+select pet.name, pet.species, pet.species_id, species.name
+from pet
+left join species on pet.species_id = species.species_id;
+
+alter table pet
+drop column species;
+
+select * from pet;
+
+select pet.pet_id, pet.name, species.name as species, pet.owner_id
+from pet
+join species on pet.species_id = species.species_id;

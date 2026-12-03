@@ -41,4 +41,26 @@ Jag använde PreparedStatement och setString() för att binda parametern till SQ
 string concatenation vilket hade öppnat upp för en säkerhetsrisk (en s.k SQL-injection).
 Min metod skyddar alltså mot SQL-injektion eftersom parametern behandlas som data och inte som SQL-kod.
 
-Metoden testades genom anropet findPetsByName("Rex") och ("Bella"), vilket returnerade rätt          sökresultat.
+Metoden testades genom anropet findPetsByName("Rex") och ("Bella"), vilket returnerade rätt sökresultat.
+
+
+### Uppgift 9 – Normalisering av species
+
+Innan normaliseringen lagrades artnamnen direkt i varje rad i tabellen "pet", vilket innebar att samma artnamn kunde 
+förekomma flera gånger.
+
+Om man exempelvis ville ändra artnamnet från "Hund" till "Dog" behövde man uppdatera samtliga rader där arten var Hund. 
+Om man glömde att uppdatera en av dessa rader skulle databasen innehålla två olika benämningar för samma art, 
+vilket leder till inkonsekvent data.
+
+Efter normaliseringen lagras varje artnamn endast en gång i tabellen "species", och alla djur av samma art refererar 
+till en och samma rad via en främmande nyckel (species_id). Detta förhindrar uppdateringsanomalier eftersom en ändring 
+av artnamnet endast behöver göras på ett ställe. Det minskar även redundansen och risken för inkonsekvent data.
+
+### Uppgift 10 – Denormalisering
+
+Man kan medvetet välja att denormalisera en databas för att förbättra prestandan, framför allt när data läses ofta men 
+sällan uppdateras. Ett exempel är en webbutik där kategorinamnet lagras direkt i produkttabellen trots att det redan 
+finns i en separat kategoritabell. På så sätt kan man undvika en JOIN vid hämtning av produktinformation, 
+vilket kan ge snabbare läsning. Nackdelen är att man återinför redundans och därmed ökar risken för uppdateringsanomalier
+och inkonsekvent data.
