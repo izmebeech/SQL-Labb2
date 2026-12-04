@@ -19,6 +19,7 @@
             <property name="jakarta.persistence.jdbc.user"
                       value="root"/>
 
+            <!-- Uppgift 7: Enable SQL logging -->
             <property name="hibernate.show_sql"
                       value="true"/>
 

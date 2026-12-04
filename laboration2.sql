@@ -56,8 +56,9 @@ insert into visit(pet_id, visit_date, diagnosis, fee)
 insert into owner (name, phone)
         values ('Laura Nylander','0730123456');
 
+-- jag fick ID '7' för jag råkade köra insert into owner 2 gånger tidigare, i en nyskapad databas skulle det bli ID 4
 insert into pet(name, species, owner_id)
-        values('Santos','Katt','7'); -- jag fick ID '7' för jag råkade köra insert into owner 2 gånger tidigare
+        values('Santos','Katt','7');
 
 insert into visit(pet_id, visit_date, diagnosis, fee)
         values(5,'2026-10-09','Hypertyreos', 500);

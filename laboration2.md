@@ -8,6 +8,26 @@ Anna Bergs namn och telefonnummer upprepas på flera rader i tabellen. Om hon sk
 uppdateras på ett ställe, skulle det finnas olika telefonnummer registrerade för samma person, alltså en uppdateringsanomali.
 Det skulle kunna leda till att veterinärkliniken inte kan nå henne om de endast ser fel telefonnummer.
 
+### Uppgift 2 – Skapa databasen
+
+Se laboration2.sql.
+
+### Uppgift 3 – Lägg in data
+
+Se laboration2.sql.
+
+Antal rader efter uppgift 3:
+- owner: 4
+- pet: 5
+- visit: 7
+
+## Del B – Skydda data (LR 4)
+
+### Uppgift 4 – Constraints
+
+NOT NULL, UNIQUE och CHECK implementerades redan vid skapandet
+av tabellerna i uppgift 2. Se laboration2.sql.
+
 ### Uppgift 5 – Test av constraints
 
 **Test 1: FOREIGN KEY**
@@ -30,6 +50,11 @@ Felmeddelande:
 Databasen nekar registreringen eftersom avgiften måste vara större än eller lika med 0.
 Detta förhindrar att ogiltiga avgifter registreras.
 
+### Uppgift 6 – Transaktion
+
+Se laboration2.sql.
+
+## Del C – Java mot databasen (LR 5)
 ### Uppgift 7 – JDBC och JPA/Hibernate
 
 **SQL från JDBC:**
@@ -55,7 +80,8 @@ alias för tabellen, medan min JDBC-fråga använder "*" för att hämta samtlig
 Båda lösningarna returnerar samma information, men med JPA behöver jag inte själv hantera ett ResultSet eller manuellt 
 hämta värden från varje kolumn.
 
-SQL-loggning aktiverades genom "hibernate.show_sql" i persistence.xml.
+SQL-loggning aktiverades genom "hibernate.show_sql" i persistence.xml. Java-lösningarna är anpassade för 
+databasstrukturen i G-delen, innan normaliseringen i uppgift 9 genomförs.
 
 Eftersom jag påbörjade laborationen innan vi hade gått igenom JPA i undervisningen valde jag att avvakta med JPA-delen 
 av uppgift 7 och istället gå vidare med uppgift 8–10 under tiden.
@@ -79,7 +105,7 @@ Min metod skyddar alltså mot SQL-injektion eftersom parametern behandlas som da
 
 Metoden testades genom anropet findPetsByName("Rex") och ("Bella"), vilket returnerade rätt sökresultat.
 
-
+## Del D – Fördjupning (VG)
 ### Uppgift 9 – Normalisering av species
 
 Innan normaliseringen lagrades artnamnen direkt i varje rad i tabellen "pet", vilket innebar att samma artnamn kunde 

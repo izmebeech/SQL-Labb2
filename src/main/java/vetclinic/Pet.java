@@ -1,7 +1,7 @@
 package vetclinic;
 
 import jakarta.persistence.*;
-
+// Uppgift 7: JPA entity for the pet table
 // Maps the Java class to the pet table in the database
 @Entity
 @Table(name = "pet")

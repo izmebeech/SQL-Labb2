@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import java.util.List;
 import java.util.Map;
 
+// Uppgift 7: List all pets using JPA/Hibernate
 public class PetJpa {
 
     static void main() {
@@ -11,7 +12,7 @@ public class PetJpa {
         // Retrieves the database password from the environment variable
         Map<String, String> properties = Map.of(
                 "jakarta.persistence.jdbc.password",
-                System.getenv("VETCLINIC_PASSWORD")
+                System.getenv("vetclinic_password")
         );
 
         // Creates the EntityManagerFactory and EntityManager
