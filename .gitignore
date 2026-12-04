@@ -37,3 +37,9 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+### Local configuration and security ###
+.idea/
+.run/
+.env
+.env.*

@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<project version="4">
-  <component name="DataSourcePerFileMappings">
-    <file url="file://$PROJECT_DIR$/laboration2.sql" value="7d59f668-16da-4dfc-a30e-9162801c3844" />
-    <file url="file://$PROJECT_DIR$/src/main/java/vetclinic/PetJdbc.java" value="7d59f668-16da-4dfc-a30e-9162801c3844" />
-  </component>
-</project>
