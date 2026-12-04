@@ -30,6 +30,42 @@ Felmeddelande:
 Databasen nekar registreringen eftersom avgiften måste vara större än eller lika med 0.
 Detta förhindrar att ogiltiga avgifter registreras.
 
+### Uppgift 7 – JDBC och JPA/Hibernate
+
+**SQL från JDBC:**
+select * from pet;
+
+
+**SQL genererad av Hibernate:**
+select
+    p1_0.pet_id,
+    p1_0.name,
+    p1_0.owner_id,
+    p1_0.species
+from
+    pet p1_0;
+
+I JDBC skriver jag SQL-frågan själv och använder ett ResultSet för att manuellt hämta värden från respektive kolumn.
+I JPA använder jag istället JPQL för att hämta Pet-entiteter. Hibernate översätter automatiskt JPQL-frågan till SQL
+och mappar resultatet till Java-objekt.
+
+En skillnad mellan SQL-frågorna är att Hibernate specificerar vilka kolumner som ska hämtas och automatiskt skapar ett 
+alias för tabellen, medan min JDBC-fråga använder "*" för att hämta samtliga kolumner.
+
+Båda lösningarna returnerar samma information, men med JPA behöver jag inte själv hantera ett ResultSet eller manuellt 
+hämta värden från varje kolumn.
+
+SQL-loggning aktiverades genom "hibernate.show_sql" i persistence.xml.
+
+Eftersom jag påbörjade laborationen innan vi hade gått igenom JPA i undervisningen valde jag att avvakta med JPA-delen 
+av uppgift 7 och istället gå vidare med uppgift 8–10 under tiden.
+När jag återgick till uppgift 7 hade jag därför redan normaliserat databasen och ersatt kolumnen species med en foreign
+key i uppgift 9... För att kunna testa JPA-lösningen utan att återställa normaliseringen skapade jag därför en 
+tillfällig testdatabas med den ursprungliga strukturen för tabellen pet. Efter att jag verifierat att JPA-lösningen 
+fungerade och returnerade samtliga fem djur, tog jag bort den tillfälliga testdatabasen och återställde 
+databasanslutningen till vetclinic. Den normaliserade databasen från uppgift 9 förblev därmed oförändrad. 
+
+Nästa gång ska jag inte göra uppgifter i "fel" ordning hehe, även om det ledde till en intressant problemlösning.
 
 ### Uppgift 8 – Säker JDBC-metod
 

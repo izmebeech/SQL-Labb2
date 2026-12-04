@@ -140,3 +140,4 @@ select * from pet;
 select pet.pet_id, pet.name, species.name as species, pet.owner_id
 from pet
 join species on pet.species_id = species.species_id;
+

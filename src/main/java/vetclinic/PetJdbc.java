@@ -8,11 +8,7 @@ import java.sql.ResultSet;
 public class PetJdbc {
 
     static void main() {
-        String sql = """
-        select pet.pet_id, pet.name, species.name as species, pet.owner_id
-        from pet
-        join species on pet.species_id = species.species_id
-        """;
+        String sql = "select * from pet";
 
         // Uppgift 8: Tests the secure search method
         IO.println("Searching for pets by name:");
@@ -45,12 +41,8 @@ public class PetJdbc {
     // Uppgift 8: Search for pets using a parameterized query
     public static void findPetsByName(String name) {
 
-        String sql = """
-        select pet.pet_id, pet.name, species.name as species, pet.owner_id
-        from pet
-        join species on pet.species_id = species.species_id
-        where pet.name = ?
-        """;
+        String sql = "select * from pet where name = ?";
+
         // Establishes connection and prepares SQL statement
         try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {

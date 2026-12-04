@@ -19,4 +19,9 @@ public class Pet {
     // Maps the field to the owner_id column
     @Column(name = "owner_id")
     private Integer ownerId;
+
+    @Override
+    public String toString() {
+        return id + " | " + name + " | " + species + " | " + ownerId;
+    }
 }
